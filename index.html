@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Arisha</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffd6e8,#fff0f7,#ffe6f2);
+overflow-x:hidden;
+overflow-y:auto;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px 0;
+color:#ff4f8b;
+text-align:center;
+}
+
+.screen{
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+animation:fade 1s ease;
+}
+
+.hidden{
+display:none;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.95);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.card{
+width:92%;
+max-width:420px;
+background:rgba(255,255,255,.35);
+backdrop-filter:blur(18px);
+padding:25px;
+border-radius:35px;
+box-shadow:0 10px 35px rgba(255,105,180,.18);
+position:relative;
+overflow:hidden;
+border:2px solid rgba(255,255,255,.5);
+}
+
+.card::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(45deg,transparent,rgba(255,255,255,.2),transparent);
+animation:shine 5s infinite linear;
+}
+
+@keyframes shine{
+from{
+transform:translateX(-100%);
+}
+to{
+transform:translateX(100%);
+}
+}
+
+.title{
+font-family:'Pacifico',cursive;
+font-size:3rem;
+}
+
+.subtitle{
+margin-top:10px;
+font-size:1rem;
+line-height:1.6;
+color:#ff73a8;
+}
+
+.teddy{
+font-size:95px;
+margin-top:10px;
+animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.note{
+margin-top:15px;
+background:rgba(255,255,255,.75);
+padding:14px;
+border-radius:18px;
+line-height:1.7;
+font-size:.92rem;
+}
+
+input{
+width:100%;
+padding:14px;
+border:none;
+outline:none;
+border-radius:20px;
+margin-top:18px;
+font-size:1rem;
+text-align:center;
+}
+
+button{
+margin-top:18px;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:#ff4f8b;
+color:white;
+font-size:1rem;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 8px 20px rgba(255,79,139,.25);
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#darkScene{
+background:black;
+position:fixed;
+inset:0;
+z-index:20;
+flex-direction:column;
+display:none;
+}
+
+.light-btn{
+background:#ffd700;
+color:black;
+}
+
+.cake{
+font-size:130px;
+margin-top:20px;
+animation:float 3s infinite ease-in-out;
+}
+
+#messageBox{
+margin-top:20px;
+background:rgba(255,255,255,.45);
+padding:22px;
+border-radius:30px;
+line-height:2;
+font-size:.96rem;
+backdrop-filter:blur(10px);
+border:2px solid rgba(255,255,255,.6);
+box-shadow:0 0 20px rgba(255,255,255,.35);
+min-height:250px;
+text-align:left;
+}
+
+.gift{
+font-size:85px;
+margin-top:20px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:scale(1.1);
+}
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:fall linear forwards;
+pointer-events:none;
+z-index:1;
+}
+
+@keyframes fall{
+from{
+transform:translateY(-10vh);
+}
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+animation:blast 4s linear forwards;
+z-index:100;
+}
+
+@keyframes blast{
+from{
+transform:translateY(-10vh) rotate(0deg);
+}
+to{
+transform:translateY(110vh) rotate(720deg);
+opacity:0;
+}
+}
+
+#curtainScene{
+display:none;
+position:fixed;
+inset:0;
+background:black;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+z-index:50;
+}
+
+.curtain{
+position:absolute;
+top:0;
+width:50%;
+height:100%;
+background:
+linear-gradient(
+90deg,
+#4b0000 0%,
+#8b0000 20%,
+#c1121f 40%,
+#8b0000 60%,
+#4b0000 100%
+);
+box-shadow:
+inset -20px 0 30px rgba(0,0,0,.4),
+inset 20px 0 30px rgba(255,255,255,.08);
+transition:2.5s ease;
+z-index:5;
+}
+
+.curtain::before{
+content:'';
+position:absolute;
+top:0;
+bottom:0;
+width:100%;
+background:
+repeating-linear-gradient(
+90deg,
+rgba(255,255,255,.08) 0px,
+rgba(255,255,255,.08) 8px,
+transparent 8px,
+transparent 24px
+);
+mix-blend-mode:overlay;
+}
+
+.left{
+left:0;
+border-right:5px solid #300;
+}
+
+.right{
+right:0;
+border-left:5px solid #300;
+}
+
+.open-left{
+transform:translateX(-100%);
+}
+
+.open-right{
+transform:translateX(100%);
+}
+
+.finalText{
+font-family:'Pacifico',cursive;
+font-size:3.7rem;
+color:white;
+text-shadow:
+0 0 10px #ff69b4,
+0 0 25px #ff1493,
+0 0 40px #ff69b4;
+opacity:0;
+transform:scale(.5);
+transition:2s;
+z-index:2;
+}
+
+.showFinal{
+opacity:1;
+transform:scale(1);
+}
+
+.made{
+margin-top:20px;
+font-size:1rem;
+color:#ffd6e8;
+opacity:0;
+transition:2s;
+}
+
+.showMade{
+opacity:1;
+}
+
+.spotlight{
+position:absolute;
+top:-200px;
+width:300px;
+height:500px;
+background:radial-gradient(circle,rgba(255,255,255,.25),transparent 70%);
+filter:blur(20px);
+animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.1);
+opacity:.7;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://files.catbox.moe/6r8r0x.mp3" type="audio/mp3">
+</audio>
+
+<div class="screen" id="intro">
+
+<div class="card">
+
+<div class="title">
+Happy Birthday 🎀
+</div>
+
+<div class="subtitle">
+Someone made something special just for you ✨
+</div>
+
+<div class="teddy">
+🧸
+</div>
+
+<div class="note">
+First write a wish that you truly want to become real 💖
+</div>
+
+<input type="text" id="wish" placeholder="Write your beautiful wish here...">
+
+<button onclick="saveWish()">
+Save My Wish ✨
+</button>
+
+</div>
+</div>
+
+<div class="screen hidden" id="cakeScene">
+
+<div class="card">
+
+<div class="title">
+Make A Wish 🎂
+</div>
+
+<div class="subtitle">
+Blow the candles & cut the cake ✨
+</div>
+
+<div class="cake" id="cakeEmoji">
+🎂
+</div>
+
+<button onclick="cutCake()">
+Blow & Cut Cake 💨🍰
+</button>
+
+</div>
+
+</div>
+
+<div class="screen hidden" id="messageScene">
+
+<div class="card">
+
+<div class="teddy">
+🤍🧸
+</div>
+
+<div class="title" style="font-size:2.2rem;">
+For Arisha Huda 💖
+</div>
+
+<div id="messageBox">
+</div>
+
+<div class="gift">
+🎁
+</div>
+
+<button onclick="showCurtain()">
+Open Final Surprise ✨
+</button>
+
+</div>
+
+</div>
+
+<div id="darkScene">
+
+<h1 style="font-family:Pacifico;font-size:2.7rem;color:white;">
+✨ Turn On The Lights ✨
+</h1>
+
+<p style="margin-top:15px;color:#ddd;">
+Your birthday surprise is waiting 🎀
+</p>
+
+<button class="light-btn" onclick="showCake()">
+Turn On Lights 💡
+</button>
+
+</div>
+
+<div id="curtainScene">
+
+<div class="spotlight"></div>
+
+<div class="curtain left" id="leftCurtain"></div>
+<div class="curtain right" id="rightCurtain"></div>
+
+<div>
+<div class="finalText" id="finalText">
+Happy Birthday Arisha 🎀
+</div>
+
+<div class="made" id="madeText">
+Made specially for you 💖
+</div>
+</div>
+
+</div>
+
+<script>
+
+const msg=`Happiest Birthday to one of the sweetest souls ever ✨
+
+I genuinely hope your smile always stays beautiful, your heart always stays soft and your life always stays full of happiness, peace and cute little moments 🌸
+
+You deserve beautiful memories, late night laughs, soft days, peaceful nights and every tiny happiness this world can give 💕
+
+I hope every dream hidden inside your heart slowly turns into reality one day ✨
+
+Never stop being the cute and kind person you are 🎀
+
+Today is your day, so smile a little extra, laugh a little louder and enjoy every second of this beautiful birthday 💖
+
+And no matter what happens in life, always remember that you are appreciated, special and deeply cared for 💫
+
+Happy Birthday Arisha Huda 🎂💖`;
+
+let typingStarted=false;
+
+function switchScreen(hide,show){
+
+document.getElementById(hide).classList.add('hidden');
+
+document.getElementById(show).classList.remove('hidden');
+
+}
+
+function saveWish(){
+
+let wish=document.getElementById('wish').value.trim();
+
+if(wish===''){
+
+alert('🧸 Teddy says: First write your wish ✨');
+
+return;
+
+}
+
+localStorage.setItem('ArishaWish',wish);
+
+document.getElementById('darkScene').style.display='flex';
+
+document.getElementById('intro').classList.add('hidden');
+
+}
+
+function showCake(){
+
+document.getElementById('darkScene').style.display='none';
+
+switchScreen('intro','cakeScene');
+
+}
+
+function cutCake(){
+
+document.getElementById('cakeEmoji').innerHTML='🍰';
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement('div');
+
+c.classList.add('confetti');
+
+c.style.left=Math.random()*100+'vw';
+
+c.style.background=
+['#ff69b4','#fff','#ffd700','#ffc0cb']
+[Math.floor(Math.random()*4)];
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},4000);
+
+}
+
+setTimeout(()=>{
+
+switchScreen('cakeScene','messageScene');
+
+typeMessage();
+
+},1800);
+
+}
+
+function typeMessage(){
+
+if(typingStarted) return;
+
+typingStarted=true;
+
+let i=0;
+
+const speed=85;
+
+const box=document.getElementById('messageBox');
+
+box.innerHTML='';
+
+function typing(){
+
+if(i<msg.length){
+
+let ch=msg.charAt(i);
+
+box.innerHTML +=
+ch === '\\n' ? '<br>' : ch;
+
+i++;
+
+setTimeout(typing,speed);
+
+}
+
+}
+
+typing();
+
+}
+
+function showCurtain(){
+
+document.getElementById('messageScene').classList.add('hidden');
+
+document.getElementById('curtainScene').style.display='flex';
+
+setTimeout(()=>{
+
+document.getElementById('leftCurtain').classList.add('open-left');
+
+document.getElementById('rightCurtain').classList.add('open-right');
+
+},600);
+
+setTimeout(()=>{
+
+document.getElementById('finalText').classList.add('showFinal');
+
+},2600);
+
+setTimeout(()=>{
+
+document.getElementById('madeText').classList.add('showMade');
+
+},4000);
+
+}
+
+setInterval(()=>{
+
+let heart=document.createElement('div');
+
+heart.classList.add('heart');
+
+heart.innerHTML='💖';
+
+heart.style.left=Math.random()*100+'vw';
+
+heart.style.animationDuration=
+(Math.random()*3+3)+'s';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},400);
+
+</script>
+
+</body>
+</html>
